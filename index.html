@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Sacred Invitation</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: #0a0e27;
+            color: #f0f0f0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Cosmic Background */
+        #cosmos {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .planet {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(1px);
+            animation: planetFloat 20s ease-in-out infinite, planetShine 4s ease-in-out infinite;
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.3);
+        }
+
+        @keyframes planetFloat {
+            0%, 100% { transform: translateY(0px) translateX(0px) scale(1); }
+            33% { transform: translateY(-40px) translateX(30px) scale(1.05); }
+            66% { transform: translateY(20px) translateX(-20px) scale(0.95); }
+        }
+
+        @keyframes planetShine {
+            0%, 100% { 
+                opacity: 0.3;
+                box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+            }
+            50% { 
+                opacity: 0.6;
+                box-shadow: 0 0 60px rgba(255, 255, 255, 0.5);
+            }
+        }
+
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 60px 30px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .screen {
+            display: none;
+            width: 100%;
+            text-align: center;
+            animation: fadeInUp 1s ease;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Content Card */
+        .content-card {
+            background: rgba(5, 8, 30, 0.45);
+            backdrop-filter: blur(22px);
+            border: 1px solid rgba(255, 215, 0, 0.18);
+            border-radius: 30px;
+            padding: 60px 40px;
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .content-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #ffd700, transparent);
+            animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Typography */
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3em;
+            margin-bottom: 20px;
+            color: #ffd700;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(255, 215, 0, 0.5); }
+            to { text-shadow: 0 0 40px rgba(255, 215, 0, 0.8), 0 0 60px rgba(255, 215, 0, 0.4); }
+        }
+
+        h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2em;
+            margin-bottom: 20px;
+            color: #e0e0e0;
+            font-weight: 400;
+            letter-spacing: 2px;
+        }
+
+        p {
+            font-size: 1.3em;
+            line-height: 1.9;
+            margin-bottom: 20px;
+            color: #d0d0d0;
+            font-weight: 300;
+        }
+
+        .highlight {
+            color: #ffd700;
+            font-weight: 500;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+
+        /* Buttons */
+        button {
+            margin: 15px 10px;
+            padding: 18px 45px;
+            font-size: 1.2em;
+            border: 2px solid #ffd700;
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 215, 0, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        button:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+        }
+
+        button span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .button-container {
+            margin-top: 50px;
+        }
+
+        /* Om Symbol */
+        .om-symbol {
+            font-size: 4em;
+            color: #ffd700;
+            margin: 30px 0;
+            animation: pulse 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.6));
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Timing Box */
+        .timing-box {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 215, 0, 0.05));
+            border: 2px solid #ffd700;
+            border-radius: 20px;
+            padding: 35px;
+            margin: 40px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .timing-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .timing-box > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .time {
+            font-size: 2.2em;
+            color: #ffd700;
+            font-weight: bold;
+            margin: 15px 0;
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Personal Note */
+        .personal-note {
+            font-style: italic;
+            background: rgba(255, 215, 0, 0.05);
+            padding: 30px;
+            border-left: 4px solid #ffd700;
+            border-radius: 10px;
+            margin: 40px 0;
+            text-align: left;
+            position: relative;
+        }
+
+        .personal-note::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            font-size: 5em;
+            color: rgba(255, 215, 0, 0.2);
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Mahadev Image Placeholders */
+        .shiva-image {
+            margin: 30px auto;
+            border-radius: 15px;
+            border: 3px solid #ffd700;
+            background: rgba(255, 215, 0, 0.1);
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            animation: float 4s ease-in-out infinite;
+            display: inline-block;
+            max-width: 80%;
+        }
+
+        .shiva-image img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            max-height: 65vh;
+            border-radius: 12px;
+        }
+
+        .shiva-image-large {
+            margin: 40px auto;
+            border-radius: 20px;
+            border: 3px solid #ffd700;
+            background: rgba(255, 215, 0, 0.1);
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.4);
+            overflow: hidden;
+            display: inline-block;
+            max-width: 80%;
+        }
+
+        .shiva-image-large img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            max-height: 65vh;
+            border-radius: 17px;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        /* Resources */
+        .resources {
+            text-align: left;
+            margin-top: 30px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .resources h3 {
+            color: #ffd700;
+            margin-bottom: 20px;
+            font-family: 'Cinzel', serif;
+            font-size: 1.4em;
+        }
+
+        .resources ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .resources li {
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .resources li:hover {
+            padding-left: 10px;
+            color: #ffd700;
+        }
+
+        .resources li:last-child {
+            border-bottom: none;
+        }
+
+        /* Video Carousel */
+        .video-carousel {
+            margin: 40px 0;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .video-container {
+            flex: 1;
+            max-width: 720px;
+            position: relative;
+            background: radial-gradient(circle at top, rgba(255, 215, 0, 0.18), rgba(0, 0, 0, 0.85));
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 215, 0, 0.45);
+            box-shadow: 0 14px 45px rgba(0, 0, 0, 0.7), 0 0 35px rgba(255, 215, 0, 0.25);
+        }
+
+        .video-container::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            pointer-events: none;
+            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.6);
+        }
+
+        .resource-video {
+            width: 90%;
+            height: auto;
+            display: block;
+            border-radius: 18px;
+            margin: 20px auto 10px auto;
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            background: #000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
+        }
+
+        .resource-video.portrait {
+            max-width: 360px;
+            margin: 20px auto 10px auto;
+            aspect-ratio: 9 / 16;
+            object-fit: contain;
+            max-height: 65vh;
+        }
+
+        .carousel-nav {
+            background: rgba(255, 215, 0, 0.2);
+            border: 2px solid #ffd700;
+            color: #ffd700;
+            font-size: 2em;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            user-select: none;
+            backdrop-filter: blur(10px);
+        }
+
+        .carousel-nav:hover {
+            background: rgba(255, 215, 0, 0.3);
+            transform: scale(1.15);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+        }
+
+        .carousel-nav:active {
+            transform: scale(0.95);
+        }
+
+        .video-title {
+            padding: 20px;
+            color: #ffd700;
+            font-size: 1.2em;
+            text-align: center;
+            font-family: 'Cinzel', serif;
+        }
+
+        .video-counter {
+            text-align: center;
+            color: #b0b0b0;
+            margin-top: 15px;
+            font-size: 1em;
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Playful message */
+        #playful-message {
+            margin-top: 25px;
+            color: #ffd700;
+            font-style: italic;
+            font-size: 1.1em;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Celestial Alignment Graphics */
+        .celestial-alignment {
+            position: relative;
+            height: 400px;
+            margin: 50px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, rgba(255, 215, 0, 0.05), transparent);
+        }
+
+        .celestial-body {
+            position: absolute;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1em;
+            color: white;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+            font-weight: bold;
+        }
+
+        .sun {
+            width: 140px;
+            height: 140px;
+            background: radial-gradient(circle, #FDB813, #FF8C00, #FF6B00);
+            box-shadow: 0 0 80px rgba(253, 184, 19, 1), 
+                        0 0 120px rgba(255, 140, 0, 0.6),
+                        0 0 160px rgba(255, 107, 0, 0.3);
+            left: 5%;
+            animation: sunPulse 3s ease-in-out infinite;
+            z-index: 3;
+        }
+
+        @keyframes sunPulse {
+            0%, 100% { 
+                transform: scale(1); 
+                box-shadow: 0 0 80px rgba(253, 184, 19, 1), 
+                           0 0 120px rgba(255, 140, 0, 0.6);
+            }
+            50% { 
+                transform: scale(1.15); 
+                box-shadow: 0 0 100px rgba(253, 184, 19, 1), 
+                           0 0 150px rgba(255, 140, 0, 0.8),
+                           0 0 200px rgba(255, 107, 0, 0.4);
+            }
+        }
+
+        .earth {
+            width: 90px;
+            height: 90px;
+            background: radial-gradient(circle at 30% 30%, #4A90E2, #2E5C8A, #1E3A5F);
+            box-shadow: 0 0 40px rgba(74, 144, 226, 0.8), 
+                        inset -15px -15px 30px rgba(0, 0, 0, 0.4);
+            left: 50%;
+            transform: translateX(-50%);
+            animation: earthRotate 10s linear infinite;
+            z-index: 2;
+        }
+
+        @keyframes earthRotate {
+            0% { transform: translateX(-50%) rotate(0deg); }
+            100% { transform: translateX(-50%) rotate(360deg); }
+        }
+
+        .moon {
+            width: 45px;
+            height: 45px;
+            background: radial-gradient(circle at 35% 35%, #F5F5F5, #C0C0C0, #A0A0A0);
+            box-shadow: 0 0 30px rgba(240, 240, 240, 0.7), 
+                        inset -8px -8px 15px rgba(0, 0, 0, 0.3);
+            right: 8%;
+            animation: moonOrbit 5s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        @keyframes moonOrbit {
+            0%, 100% { 
+                transform: translateY(0px) scale(1); 
+            }
+            50% { 
+                transform: translateY(-40px) scale(1.1); 
+            }
+        }
+
+        .orbit-line {
+            position: absolute;
+            border: 2px solid rgba(255, 215, 0, 0.5);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .orbit-sun-earth {
+            width: 500px;
+            height: 250px;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            animation: orbitGlow 2s ease-in-out infinite;
+            border-style: dashed;
+        }
+
+        .orbit-earth-moon {
+            width: 180px;
+            height: 180px;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            border-style: dotted;
+            border-color: rgba(255, 215, 0, 0.4);
+            animation: orbitGlow 2.5s ease-in-out infinite;
+        }
+
+        @keyframes orbitGlow {
+            0%, 100% { 
+                opacity: 0.4;
+                border-color: rgba(255, 215, 0, 0.4);
+            }
+            50% { 
+                opacity: 0.8;
+                border-color: rgba(255, 215, 0, 0.8);
+                filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5));
+            }
+        }
+
+        /* Pulse animation for curious button when no is disabled */
+        .pulse-attract {
+            animation: pulseAttract 1s ease-in-out infinite !important;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.6) !important;
+        }
+
+        @keyframes pulseAttract {
+            0%, 100% { 
+                transform: scale(1) translateY(0);
+                box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+            }
+            50% { 
+                transform: scale(1.1) translateY(-5px);
+                box-shadow: 0 0 50px rgba(255, 215, 0, 0.9), 0 10px 40px rgba(255, 215, 0, 0.4);
+            }
+        }
+
+        /* Valentine Theme for Screen 1 */
+        #screen1 .content-card {
+            background: linear-gradient(
+                135deg,
+                rgba(255, 182, 193, 0.10),
+                rgba(255, 105, 180, 0.06)
+            );
+            border: 1px solid rgba(255, 105, 180, 0.32);
+        }
+
+        .valentine-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .valentine-chocolates {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 30px;
+            animation: floatHeart 8s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            50% {
+                transform: translateY(50vh) translateX(30px) rotate(180deg) scale(1);
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100px) translateX(-20px) rotate(360deg) scale(0.8);
+                opacity: 0;
+            }
+        }
+
+        .chocolate {
+            position: absolute;
+            font-size: 28px;
+            animation: floatChocolate 10s cubic-bezier(0.4, 0.0, 0.2, 1) infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes floatChocolate {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg) scale(1);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.6;
+            }
+            50% {
+                transform: translateY(50vh) translateX(-40px) rotate(-180deg) scale(1.1);
+            }
+            85% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) translateX(30px) rotate(-360deg) scale(1);
+                opacity: 0;
+            }
+        }
+
+        .flower-decoration {
+            position: absolute;
+            font-size: 40px;
+            opacity: 0.5;
+            animation: gentleSway 4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+            filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.3));
+        }
+
+        @keyframes gentleSway {
+            0%, 100% { 
+                transform: rotate(-8deg) translateY(0px) scale(1);
+                opacity: 0.5;
+            }
+            25% {
+                transform: rotate(0deg) translateY(-5px) scale(1.05);
+                opacity: 0.7;
+            }
+            50% { 
+                transform: rotate(8deg) translateY(0px) scale(1);
+                opacity: 0.5;
+            }
+            75% {
+                transform: rotate(0deg) translateY(-5px) scale(1.05);
+                opacity: 0.7;
+            }
+        }
+
+        /* Valentine background transformation */
+        body.valentine-mode {
+            background: linear-gradient(135deg, #1a0a1a 0%, #3d1a3d 50%, #1a0a1a 100%);
+        }
+
+        body.valentine-mode .stars {
+            opacity: 0.3;
+        }
+
+        body.valentine-mode .planet {
+            opacity: 0.2;
+        }
+
+        /* Cosmic mode (default) */
+        body.cosmic-mode {
+            transition: background 2s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .content-card {
+                padding: 40px 25px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            h2 {
+                font-size: 1.5em;
+            }
+
+            p {
+                font-size: 1.1em;
+            }
+
+            .carousel-nav {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5em;
+            }
+
+            .shiva-image {
+                max-width: 250px;
+            }
+
+            .shiva-image-large {
+                max-width: 300px;
+            }
+
+            .celestial-alignment {
+                height: 300px;
+            }
+
+            .sun {
+                width: 100px;
+                height: 100px;
+                left: 8%;
+            }
+
+            .earth {
+                width: 70px;
+                height: 70px;
+            }
+
+            .moon {
+                width: 35px;
+                height: 35px;
+                right: 10%;
+            }
+
+            .orbit-sun-earth {
+                width: 350px;
+                height: 180px;
+            }
+
+            .orbit-earth-moon {
+                width: 140px;
+                height: 140px;
+            }
+
+            .flower-decoration {
+                font-size: 30px;
+            }
+
+            .heart {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cosmic Background -->
+    <div id="cosmos">
+        <div class="stars" id="stars"></div>
+    </div>
+
+    <div class="container">
+        <div class="content-wrapper">
+            <!-- Screen 1: The Fake-Out Opening -->
+            <div class="screen active" id="screen1">
+                <div class="content-card">
+                    <div class="valentine-hearts" id="valentine-hearts"></div>
+                    <div class="valentine-chocolates" id="valentine-chocolates"></div>
+                    <span class="flower-decoration" style="top: 12%; left: 12%;">🌹</span>
+                    <span class="flower-decoration" style="bottom: 18%; right: 12%; animation-delay: 1.5s;">🌺</span>
+                    
+                    <p style="font-size: 1.5em; margin-top: 30px;">I have something important to ask you...</p>
+                    <p style="font-size: 1.8em; margin-top: 60px; color: #ff69b4;" id="valentine-text">Will you be my Valen...........</p>
+                    <button class="next-btn" id="load-more-btn" style="display: none; border-color: #ff69b4; color: #ff69b4;" onclick="revealTruth()"><span>Load more...</span></button>
+                </div>
+            </div>
+
+            <!-- Screen 2: The Relief/Reveal -->
+            <div class="screen" id="screen2">
+                <div class="content-card">
+                    <h1 style="font-size: 3.5em; color: #ff6b6b;">Noooooo!</h1>
+                    <p style="font-size: 1.3em; margin-top: 30px;">Not that! 😄</p>
+                    <p style="font-size: 1.5em; margin-top: 40px;">This isn't about February 14th...</p>
+                    <p class="highlight" style="font-size: 2em; margin-top: 30px;">It's about February 15th ✨</p>
+                    <button class="next-btn" onclick="nextScreen(3)"><span>Now I'm curious 🤔</span></button>
+                </div>
+            </div>
+
+            <!-- Screen 3: Cosmic Timing -->
+            <div class="screen" id="screen3">
+                <div class="content-card">
+                    <h2>While the world sleeps off February 14th...</h2>
+                    <p style="margin-top: 30px;">The universe prepares for something profound.</p>
+                    
+                    <!-- Celestial Alignment -->
+                    <div class="celestial-alignment">
+                        <div class="orbit-line orbit-sun-earth"></div>
+                        <div class="celestial-body sun">☀️</div>
+                        <div class="celestial-body earth">🌍</div>
+                        <div class="celestial-body moon">🌙</div>
+                    </div>
+                    
+                    <div class="shiva-image">
+                        <img src="assets/m1.jpeg" alt="Lord Shiva">
+                    </div>
+                    
+                    <div class="om-symbol">🕉️</div>
+                    <h1 style="margin-top: 30px;">Maha Shivratri</h1>
+                    <p style="margin-top: 20px;">The night of cosmic alignment.</p>
+                    <p>When Shiva and Shakti unite.</p>
+                    <p>When consciousness meets stillness.</p>
+                    <p>When the universe bows to silence.</p>
+                    <button class="next-btn" onclick="nextScreen(4)"><span>Continue</span></button>
+                </div>
+            </div>
+
+            <!-- Screen 4: Nishita Kaal -->
+            <div class="screen" id="screen4">
+                <div class="content-card">
+                    <h2>There's a sacred window...</h2>
+                    
+                    <div class="shiva-image-large">
+                        <img src="assets/m2.jpeg" alt="Lord Shiva Meditating">
+                    </div>
+                    
+                    <div class="timing-box">
+                        <h3 style="color: #ffd700; font-family: 'Cinzel', serif; font-size: 1.5em;">Nishita Kaal</h3>
+                        <p style="margin: 15px 0;">The most potent time for meditation</p>
+                        <div class="time">11:55 PM (Feb 15)</div>
+                        <p>to</p>
+                        <div class="time">12:56 AM (Feb 16)</div>
+                        <p style="margin-top: 20px; font-size: 1.1em;">61 minutes when the veil between consciousness and the cosmos is thinnest.</p>
+                    </div>
+                    
+                    <p>This is when seekers throughout history have meditated.</p>
+                    <p>When the energy of the universe supports inner transformation.</p>
+                    <button class="next-btn" onclick="nextScreen(5)"><span>What's this about?</span></button>
+                </div>
+            </div>
+
+            <!-- Screen 5: The Invitation -->
+            <div class="screen" id="screen5">
+                <div class="content-card">
+                    <h2>Here's what I wanted to share...</h2>
+                    <p style="margin-top: 30px;">I'm planning to sit in meditation during Nishita Kaal.</p>
+                    <p style="margin-top: 30px;">And I realized...</p>
+                    <p class="highlight" style="font-size: 1.4em;">If there's anyone who might understand why this matters, it's you.</p>
+                    
+                    <div class="shiva-image">
+                        <img src="assets/m3.jpeg" alt="Lord Shiva">
+                    </div>
+                    
+                    <h2 style="margin-top: 50px; color: #ffd700;">Would you like to explore this together?</h2>
+                    
+                    <div class="button-container">
+                        <button onclick="handleResponse('yes')"><span>I'm curious ✨</span></button>
+                        <button id="no-btn" onclick="shrinkNoButton()"><span>Not this time</span></button>
+                    </div>
+                    <p id="playful-message" style="display: none;"></p>
+                </div>
+            </div>
+
+            <!-- Screen 6: YES Response -->
+            <div class="screen" id="screen-yes">
+                <div class="content-card">
+                    <div class="om-symbol">🕉️</div>
+                    <h2>Beautiful.</h2>
+                    
+                    <div class="shiva-image-large">
+                        <img src="assets/m4.jpg" alt="Lord Shiva and Parvati">
+                    </div>
+                    
+                    <div class="personal-note">
+                        <p>I've been thinking about how rare it is to find someone who understands that there's more to life than what we see...</p>
+                        <p style="margin-top: 15px;">Whether we meditate together or in our own spaces, synchronized by this sacred moment, I thought you'd appreciate experiencing Nishita Kaal.</p>
+                        <p style="margin-top: 15px;">May we both find what we're seeking. 🕉️</p>
+                    </div>
+
+                    <div class="timing-box">
+                        <h3 style="color: #ffd700; font-family: 'Cinzel', serif;">Practical Details</h3>
+                        <p style="margin-top: 15px;"><strong>Date:</strong> Night of February 15-16, 2025</p>
+                        <p><strong>Time:</strong> 11:55 PM - 12:56 AM (Nishita Kaal)</p>
+                        <p style="margin-top: 15px;"><strong>Mode:</strong> We'll connect on a call</p>
+                    </div>
+
+                    <h2 style="margin-top: 50px;">Resources</h2>
+                    <div class="om-symbol">🕉️</div>
+                    
+                    <!-- Video Carousel -->
+                    <div class="video-carousel">
+                        <div class="carousel-nav" onclick="previousVideo()">←</div>
+                        <div class="video-container">
+                            <video id="resource-video-yes" class="resource-video" controls playsinline></video>
+                            <div class="video-title" id="video-title">Loading...</div>
+                        </div>
+                        <div class="carousel-nav" onclick="nextVideo()">→</div>
+                    </div>
+                    <div class="video-counter" id="video-counter">1 / 4</div>
+
+                    <div class="personal-note" style="margin-top: 30px;">
+                        <p style="text-align: center; color: #ffd700; font-size: 1.3em;">🕉️ Har Har Mahadev 🕉️</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screen 7: NO Response -->
+            <div class="screen" id="screen-no">
+                <div class="content-card">
+                    <h2>That's completely okay 🙏</h2>
+                    
+                    <div class="shiva-image">
+                        <img src="assets/m1.jpeg" alt="Lord Shiva">
+                    </div>
+                    
+                    <p style="margin-top: 30px;">I appreciate you taking the time to read this.</p>
+                    <p>The invitation stands if you change your mind.</p>
+                    
+                    <div class="personal-note" style="margin-top: 40px;">
+                        <p>I thought you'd find the concept interesting, even if meditation on this particular night isn't for you.</p>
+                        <p style="margin-top: 15px;">Feel free to explore the resources below if you're curious about Maha Shivratri.</p>
+                        <p style="margin-top: 15px;">May you find your own path to what you seek. 🕉️</p>
+                    </div>
+
+                    <h2 style="margin-top: 50px;">Resources</h2>
+                    <div class="om-symbol">🕉️</div>
+                    
+                    <!-- Video Carousel -->
+                    <div class="video-carousel">
+                        <div class="carousel-nav" onclick="previousVideo()">←</div>
+                        <div class="video-container">
+                            <video id="resource-video-no" class="resource-video" controls playsinline></video>
+                            <div class="video-title" id="video-title-no">Loading...</div>
+                        </div>
+                        <div class="carousel-nav" onclick="nextVideo()">→</div>
+                    </div>
+                    <div class="video-counter" id="video-counter-no">1 / 4</div>
+
+                    <div class="personal-note" style="margin-top: 30px;">
+                        <p style="text-align: center; color: #ffd700; font-size: 1.3em;">🕉️ Har Har Mahadev 🕉️</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create starry background
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const numberOfStars = 200;
+
+            // Create twinkling stars
+            for (let i = 0; i < numberOfStars; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.width = Math.random() * 3 + 'px';
+                star.style.height = star.style.width;
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+
+            // Add floating, shining planets
+            const planets = [
+                { size: 100, color: 'radial-gradient(circle at 30% 30%, #6C5CE7, #4834DF)', top: '25%', right: '10%', delay: '0s' },
+                { size: 85, color: 'radial-gradient(circle at 40% 40%, #00D2FF, #3A7BD5)', top: '70%', left: '12%', delay: '1s' },
+                { size: 110, color: 'radial-gradient(circle at 35% 35%, #A8E6CF, #56AB91)', top: '45%', left: '8%', delay: '1.5s' }
+            ];
+
+            planets.forEach(planet => {
+                const planetDiv = document.createElement('div');
+                planetDiv.className = 'planet';
+                planetDiv.style.width = planet.size + 'px';
+                planetDiv.style.height = planet.size + 'px';
+                planetDiv.style.background = planet.color;
+                planetDiv.style.top = planet.top;
+                planetDiv.style.animationDelay = planet.delay;
+                if (planet.left) planetDiv.style.left = planet.left;
+                if (planet.right) planetDiv.style.right = planet.right;
+                starsContainer.appendChild(planetDiv);
+            });
+        }
+
+        createStars();
+
+        // Create Valentine hearts for Screen 1
+        function createValentineHearts() {
+            const heartsContainer = document.getElementById('valentine-hearts');
+            if (!heartsContainer) return;
+            
+            const hearts = ['❤️', '💕', '💖', '💗'];
+            
+            for (let i = 0; i < 6; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 8 + 's';
+                heart.style.animationDuration = (Math.random() * 4 + 6) + 's';
+                heartsContainer.appendChild(heart);
+            }
+        }
+
+        createValentineHearts();
+
+        // Create Valentine chocolates for Screen 1
+        function createValentineChocolates() {
+            const chocolatesContainer = document.getElementById('valentine-chocolates');
+            if (!chocolatesContainer) return;
+            
+            const chocolates = ['🍫', '🍬', '🍭'];
+            
+            for (let i = 0; i < 4; i++) {
+                const chocolate = document.createElement('div');
+                chocolate.className = 'chocolate';
+                chocolate.textContent = chocolates[Math.floor(Math.random() * chocolates.length)];
+                chocolate.style.left = Math.random() * 100 + '%';
+                chocolate.style.animationDelay = Math.random() * 10 + 's';
+                chocolate.style.animationDuration = (Math.random() * 5 + 8) + 's';
+                chocolatesContainer.appendChild(chocolate);
+            }
+        }
+
+        createValentineChocolates();
+
+        // Set initial Valentine mode
+        document.body.classList.add('valentine-mode');
+
+        // Video playlist (local resources r1–r4 in /assets)
+        const videos = [
+            {
+                src: 'assets/r1.mp4',
+                title: 'Maha Shivratri - Resource 1',
+                orientation: 'portrait'
+            },
+            {
+                src: 'assets/r2.mp4',
+                title: 'Understanding Shivratri - Resource 2',
+                orientation: 'portrait'
+            },
+            {
+                src: 'assets/r3.mp4',
+                title: 'Mahashivratri Significance - Resource 3',
+                orientation: 'landscape'
+            },
+            {
+                src: 'assets/r4.mp4',
+                title: 'Meditation & Devotion - Resource 4',
+                orientation: 'portrait'
+            }
+        ];
+
+        let currentVideoIndex = 0;
+
+        function loadVideo(index) {
+            const video = videos[index];
+            
+            // Update YES screen video player
+            const playerYes = document.getElementById('resource-video-yes');
+            const titleYes = document.getElementById('video-title');
+            const counterYes = document.getElementById('video-counter');
+
+            if (playerYes && titleYes && counterYes) {
+                playerYes.src = video.src;
+                titleYes.textContent = video.title;
+                counterYes.textContent = `${index + 1} / ${videos.length}`;
+                playerYes.className = 'resource-video';
+                if (video.orientation === 'portrait') {
+                    playerYes.classList.add('portrait');
+                }
+            }
+
+            // Update NO screen video player
+            const playerNo = document.getElementById('resource-video-no');
+            const titleNo = document.getElementById('video-title-no');
+            const counterNo = document.getElementById('video-counter-no');
+
+            if (playerNo && titleNo && counterNo) {
+                playerNo.src = video.src;
+                titleNo.textContent = video.title;
+                counterNo.textContent = `${index + 1} / ${videos.length}`;
+                playerNo.className = 'resource-video';
+                if (video.orientation === 'portrait') {
+                    playerNo.classList.add('portrait');
+                }
+            }
+        }
+
+        function nextVideo() {
+            currentVideoIndex = (currentVideoIndex + 1) % videos.length;
+            loadVideo(currentVideoIndex);
+        }
+
+        function previousVideo() {
+            currentVideoIndex = (currentVideoIndex - 1 + videos.length) % videos.length;
+            loadVideo(currentVideoIndex);
+        }
+
+        // Main navigation function
+        function nextScreen(screenNum) {
+            const screens = document.querySelectorAll('.screen');
+            screens.forEach(screen => screen.classList.remove('active'));
+            
+            const targetScreen = typeof screenNum === 'number' 
+                ? document.getElementById(`screen${screenNum}`)
+                : document.getElementById(`screen-${screenNum}`);
+            
+            targetScreen.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Load first video when YES or NO screen is shown
+            if (screenNum === 'yes' || screenNum === 'no') {
+                setTimeout(() => loadVideo(0), 100);
+            }
+        }
+
+        // Show "Load more..." button after 2 seconds on first screen
+        setTimeout(() => {
+            document.getElementById('load-more-btn').style.display = 'inline-block';
+        }, 2000);
+
+        function revealTruth() {
+            // Transition from Valentine to Cosmic mode
+            document.body.classList.remove('valentine-mode');
+            document.body.classList.add('cosmic-mode');
+            nextScreen(2);
+        }
+
+        function handleResponse(response) {
+            nextScreen(response);
+        }
+
+        // Playful "no" button shrinking
+        let noClickCount = 0;
+        const playfulMessages = [
+            "Come on, it's just meditation! 😄",
+            "Even Shiva would raise an eyebrow at that no... 👀",
+            "The universe is literally aligning and you're saying no? 😅",
+            "Okay okay, but think about the cosmic vibes though! ✨"
+        ];
+
+        function shrinkNoButton() {
+            const noBtn = document.getElementById('no-btn');
+            const yesBtn = document.querySelector('#screen5 .button-container button:first-child');
+            const message = document.getElementById('playful-message');
+            
+            noClickCount++;
+            
+            // Show playful message
+            if (noClickCount <= playfulMessages.length) {
+                message.textContent = playfulMessages[noClickCount - 1];
+                message.style.display = 'block';
+            }
+            
+            // Shrink the button
+            const currentSize = parseFloat(getComputedStyle(noBtn).fontSize);
+            const newSize = currentSize * 0.75;
+            noBtn.style.fontSize = newSize + 'px';
+            const currentPadding = parseFloat(getComputedStyle(noBtn).padding);
+            noBtn.style.padding = (currentPadding * 0.75) + 'px';
+            
+            // After 4 clicks, make it unclickable and animate the yes button
+            if (noClickCount >= 4) {
+                noBtn.style.opacity = '0.3';
+                noBtn.style.cursor = 'not-allowed';
+                noBtn.disabled = true;
+                message.style.display = 'none';
+                
+                // Add pulse animation to "I'm curious" button
+                yesBtn.classList.add('pulse-attract');
+            }
+        }
+    </script>
+</body>
+</html>
