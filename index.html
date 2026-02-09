@@ -653,6 +653,71 @@
             border: 1px solid rgba(255, 105, 180, 0.32);
         }
 
+        /* Name styling for Tanu */
+        .name-greeting {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5em;
+            font-weight: 600;
+            color: #ff69b4;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            letter-spacing: 4px;
+            text-shadow: 
+                0 0 20px rgba(255, 105, 180, 0.6),
+                0 0 40px rgba(255, 105, 180, 0.4),
+                0 0 60px rgba(255, 105, 180, 0.2);
+            animation: nameGlow 3s ease-in-out infinite;
+            position: relative;
+        }
+
+        @keyframes nameGlow {
+            0%, 100% {
+                text-shadow: 
+                    0 0 20px rgba(255, 105, 180, 0.6),
+                    0 0 40px rgba(255, 105, 180, 0.4),
+                    0 0 60px rgba(255, 105, 180, 0.2);
+                transform: scale(1);
+            }
+            50% {
+                text-shadow: 
+                    0 0 30px rgba(255, 105, 180, 0.8),
+                    0 0 50px rgba(255, 105, 180, 0.6),
+                    0 0 70px rgba(255, 105, 180, 0.4);
+                transform: scale(1.02);
+            }
+        }
+
+        .name-greeting::before {
+            content: '✨';
+            position: absolute;
+            left: -40px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.6em;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        .name-greeting::after {
+            content: '✨';
+            position: absolute;
+            right: -40px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.6em;
+            animation: sparkle 2s ease-in-out infinite 1s;
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 0.5;
+                transform: translateY(-50%) scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: translateY(-50%) scale(1.2);
+            }
+        }
+
         .valentine-hearts {
             position: absolute;
             width: 100%;
@@ -842,6 +907,18 @@
             .heart {
                 font-size: 24px;
             }
+
+            .name-greeting {
+                font-size: 2.5em;
+                letter-spacing: 2px;
+            }
+
+            .name-greeting::before,
+            .name-greeting::after {
+                font-size: 0.5em;
+                left: -25px;
+                right: -25px;
+            }
         }
     </style>
 </head>
@@ -861,6 +938,7 @@
                     <span class="flower-decoration" style="top: 12%; left: 12%;">🌹</span>
                     <span class="flower-decoration" style="bottom: 18%; right: 12%; animation-delay: 1.5s;">🌺</span>
                     
+                    <h1 class="name-greeting">Tanu</h1>
                     <p style="font-size: 1.5em; margin-top: 30px;">I have something important to ask you...</p>
                     <p style="font-size: 1.8em; margin-top: 60px; color: #ff69b4;" id="valentine-text">Will you be my Valen...........</p>
                     <button class="next-btn" id="load-more-btn" style="display: none; border-color: #ff69b4; color: #ff69b4;" onclick="revealTruth()"><span>Load more...</span></button>
